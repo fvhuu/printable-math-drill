@@ -1,0 +1,31 @@
+name: bootstrap
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/bootstrap.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download project archive and replace files
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 -o /tmp/project.zip "https://aka.doubaocdn.com/s/StUBfmyxVV"
+          rm -rf /tmp/unpack && mkdir -p /tmp/unpack
+          unzip -q /tmp/project.zip -d /tmp/unpack
+          if ! command -v rsync >/dev/null; then sudo apt-get update -qq && sudo apt-get install -y -qq rsync; fi
+          rsync -a --delete --exclude '.git' /tmp/unpack/ ./
+      - name: Commit and push
+        run: |
+          git config user.name "fvhuu"
+          git config user.email "1822386539@qq.com"
+          git add -A
+          git diff --cached --quiet || git commit -m "Initial release v0.1.0"
+          git push
