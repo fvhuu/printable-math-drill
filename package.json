@@ -1,0 +1,14 @@
+{
+  "name": "printable-math-drill",
+  "version": "0.1.0",
+  "description": "完全离线的口算练习卷生成器：单页 HTML + 可复现出题，一键打印 A4 试卷与答案页",
+  "private": true,
+  "license": "MIT",
+  "author": "fvhuu",
+  "homepage": "https://github.com/fvhuu/printable-math-drill",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "start": "python3 -m http.server 8080"
+  },
+  "keywords": ["math", "worksheet", "offline", "education", "printable", "primary-school"]
+}
